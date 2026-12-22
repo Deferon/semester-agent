@@ -1,0 +1,12 @@
+services:
+  semester:
+    build: .
+    ports:
+      - "127.0.0.1:8780:8779"
+    environment:
+      IBYM_BASE_URL: ${SEMESTER_MODEL_URL:-http://host.docker.internal:8784/v1}
+      IBYM_MODEL: ${SEMESTER_MODEL:-ibym-qwen4}
+    volumes:
+      - sessions:/state
+volumes:
+  sessions:

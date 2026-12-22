@@ -1,0 +1,534 @@
+{
+  "metrics": {
+    "hits@1": 21,
+    "hits@4": 25,
+    "n": 26,
+    "MRR@4": 0.875
+  },
+  "examples": [
+    {
+      "question": "Что такое токен у языковой модели?",
+      "expected": "L1P5",
+      "retrieved": [
+        "L1P5",
+        "L3P5",
+        "L1P8",
+        "L3P4"
+      ],
+      "rank": 1
+    },
+    {
+      "question": "Для чего нужен системный промпт?",
+      "expected": "L1P19",
+      "retrieved": [
+        "L1P19",
+        "L3P11",
+        "L6P14"
+      ],
+      "rank": 1
+    },
+    {
+      "question": "Чем агент отличается от LLM?",
+      "expected": "L1P8",
+      "retrieved": [
+        "L1P8"
+      ],
+      "rank": 1
+    },
+    {
+      "question": "Как температура влияет на ответ?",
+      "expected": "L1P23",
+      "retrieved": [
+        "L1P23"
+      ],
+      "rank": 1
+    },
+    {
+      "question": "Где посмотреть пример JSON Schema?",
+      "expected": "L2P7",
+      "retrieved": [
+        "L2P7"
+      ],
+      "rank": 1
+    },
+    {
+      "question": "Зачем нужна квантизация?",
+      "expected": "L2P17",
+      "retrieved": [
+        "L2P17"
+      ],
+      "rank": 1
+    },
+    {
+      "question": "Как проследить вызовы через Langfuse?",
+      "expected": "L3P10",
+      "retrieved": [
+        "L3P10",
+        "L1P8"
+      ],
+      "rank": 1
+    },
+    {
+      "question": "Как хранят версии промптов?",
+      "expected": "L3P11",
+      "retrieved": [
+        "L3P11",
+        "L1P19",
+        "L6P14"
+      ],
+      "rank": 1
+    },
+    {
+      "question": "Как работает гибридный поиск?",
+      "expected": "L4P13",
+      "retrieved": [
+        "L4P13",
+        "L4P6",
+        "L4P14"
+      ],
+      "rank": 1
+    },
+    {
+      "question": "Что делает реранкер в RAG?",
+      "expected": "L4P15",
+      "retrieved": [
+        "L4P15",
+        "L4P6",
+        "L2P6"
+      ],
+      "rank": 1
+    },
+    {
+      "question": "Как оценивают Faithfulness в RAGAS?",
+      "expected": "L4P21",
+      "retrieved": [
+        "L4P21"
+      ],
+      "rank": 1
+    },
+    {
+      "question": "Как остановить граф через interrupt?",
+      "expected": "L5P27",
+      "retrieved": [
+        "L5P27",
+        "L1P8"
+      ],
+      "rank": 1
+    },
+    {
+      "question": "Краткосрочная память агента",
+      "expected": "L5P14",
+      "retrieved": [
+        "L5P14",
+        "L1P8"
+      ],
+      "rank": 1
+    },
+    {
+      "question": "Что такое MCP?",
+      "expected": "L6P3",
+      "retrieved": [
+        "L6P3",
+        "L6P19",
+        "L6P14",
+        "L6P15"
+      ],
+      "rank": 1
+    },
+    {
+      "question": "Сравни MCP tool и resource",
+      "expected": "L6P19",
+      "retrieved": [
+        "L6P19",
+        "L6P14",
+        "L6P3",
+        "L6P15"
+      ],
+      "rank": 1
+    },
+    {
+      "question": "Как защитить персональные данные PII?",
+      "expected": "L7P31",
+      "retrieved": [
+        "L7P31",
+        "L8P4"
+      ],
+      "rank": 1
+    },
+    {
+      "question": "Что делает GEPA?",
+      "expected": "L7P20",
+      "retrieved": [
+        "L7P20"
+      ],
+      "rank": 1
+    },
+    {
+      "question": "Где найти введение в Langflow?",
+      "expected": "L8P4",
+      "retrieved": [
+        "L8P4"
+      ],
+      "rank": 1
+    },
+    {
+      "question": "Как сделать ответы почти одинаковыми и убрать креативность?",
+      "expected": "L1P23",
+      "retrieved": [
+        "L3P11",
+        "L3P4",
+        "L1P19",
+        "L1P23"
+      ],
+      "rank": 4
+    },
+    {
+      "question": "Как заставить модель возвращать объект с обязательными полями?",
+      "expected": "L2P7",
+      "retrieved": [
+        "L2P7",
+        "L8P4",
+        "L1P8",
+        "L2P6"
+      ],
+      "rank": 1
+    },
+    {
+      "question": "Как посчитать стоимость с учётом входящих и исходящих токенов?",
+      "expected": "L3P5",
+      "retrieved": [
+        "L1P5",
+        "L3P5",
+        "L3P4",
+        "L7P20"
+      ],
+      "rank": 2
+    },
+    {
+      "question": "Как пересортировать уже найденные фрагменты с помощью CrossEncoder?",
+      "expected": "L4P15",
+      "retrieved": [
+        "L4P15",
+        "L4P6",
+        "L8P4"
+      ],
+      "rank": 1
+    },
+    {
+      "question": "Как дождаться подтверждения от человека перед выполнением действия?",
+      "expected": "L5P27",
+      "retrieved": [
+        "L5P27",
+        "L1P8",
+        "L6P15",
+        "L2P6"
+      ],
+      "rank": 1
+    },
+    {
+      "question": "Как разрешить модели выполнять реальные действия через внешний сервер?",
+      "expected": "L6P15",
+      "retrieved": [
+        "L1P8",
+        "L6P15",
+        "L6P3",
+        "L6P13"
+      ],
+      "rank": 2
+    },
+    {
+      "question": "Как маскировать email и номера в сообщениях пользователя?",
+      "expected": "L7P31",
+      "retrieved": [
+        "L3P5",
+        "L7P31",
+        "L5P27"
+      ],
+      "rank": 2
+    },
+    {
+      "question": "Зачем нужны структурированные данные для генерации слайдов и отчётов?",
+      "expected": "L8P20",
+      "retrieved": [
+        "L4P6",
+        "L3P4",
+        "L7P31",
+        "L8P4"
+      ],
+      "rank": null
+    }
+  ],
+  "with_e5": {
+    "metrics": {
+      "hits@1": 22,
+      "hits@4": 25,
+      "n": 26,
+      "MRR@4": 0.8942
+    },
+    "examples": [
+      {
+        "question": "Что такое токен у языковой модели?",
+        "expected": "L1P5",
+        "retrieved": [
+          "L1P5",
+          "L3P5",
+          "L1P8",
+          "L3P4"
+        ],
+        "rank": 1
+      },
+      {
+        "question": "Для чего нужен системный промпт?",
+        "expected": "L1P19",
+        "retrieved": [
+          "L1P19",
+          "L6P14",
+          "L3P11"
+        ],
+        "rank": 1
+      },
+      {
+        "question": "Чем агент отличается от LLM?",
+        "expected": "L1P8",
+        "retrieved": [
+          "L1P8",
+          "L5P7",
+          "L3P10",
+          "L5P24"
+        ],
+        "rank": 1
+      },
+      {
+        "question": "Как температура влияет на ответ?",
+        "expected": "L1P23",
+        "retrieved": [
+          "L1P23"
+        ],
+        "rank": 1
+      },
+      {
+        "question": "Где посмотреть пример JSON Schema?",
+        "expected": "L2P7",
+        "retrieved": [
+          "L2P7"
+        ],
+        "rank": 1
+      },
+      {
+        "question": "Зачем нужна квантизация?",
+        "expected": "L2P17",
+        "retrieved": [
+          "L2P17"
+        ],
+        "rank": 1
+      },
+      {
+        "question": "Как проследить вызовы через Langfuse?",
+        "expected": "L3P10",
+        "retrieved": [
+          "L3P10",
+          "L1P8",
+          "L8P4",
+          "L7P31"
+        ],
+        "rank": 1
+      },
+      {
+        "question": "Как хранят версии промптов?",
+        "expected": "L3P11",
+        "retrieved": [
+          "L3P11",
+          "L6P14",
+          "L1P19"
+        ],
+        "rank": 1
+      },
+      {
+        "question": "Как работает гибридный поиск?",
+        "expected": "L4P13",
+        "retrieved": [
+          "L4P13",
+          "L4P6",
+          "L4P14",
+          "L4P15"
+        ],
+        "rank": 1
+      },
+      {
+        "question": "Что делает реранкер в RAG?",
+        "expected": "L4P15",
+        "retrieved": [
+          "L4P15",
+          "L4P6",
+          "L4P13",
+          "L2P6"
+        ],
+        "rank": 1
+      },
+      {
+        "question": "Как оценивают Faithfulness в RAGAS?",
+        "expected": "L4P21",
+        "retrieved": [
+          "L4P21",
+          "L4P6"
+        ],
+        "rank": 1
+      },
+      {
+        "question": "Как остановить граф через interrupt?",
+        "expected": "L5P27",
+        "retrieved": [
+          "L5P27"
+        ],
+        "rank": 1
+      },
+      {
+        "question": "Краткосрочная память агента",
+        "expected": "L5P14",
+        "retrieved": [
+          "L5P14",
+          "L1P8",
+          "L5P50",
+          "L6P19"
+        ],
+        "rank": 1
+      },
+      {
+        "question": "Что такое MCP?",
+        "expected": "L6P3",
+        "retrieved": [
+          "L6P3",
+          "L6P19",
+          "L6P14",
+          "L6P15"
+        ],
+        "rank": 1
+      },
+      {
+        "question": "Сравни MCP tool и resource",
+        "expected": "L6P19",
+        "retrieved": [
+          "L6P19",
+          "L6P14",
+          "L6P3",
+          "L6P15"
+        ],
+        "rank": 1
+      },
+      {
+        "question": "Как защитить персональные данные PII?",
+        "expected": "L7P31",
+        "retrieved": [
+          "L7P31",
+          "L5P27"
+        ],
+        "rank": 1
+      },
+      {
+        "question": "Что делает GEPA?",
+        "expected": "L7P20",
+        "retrieved": [
+          "L7P20"
+        ],
+        "rank": 1
+      },
+      {
+        "question": "Где найти введение в Langflow?",
+        "expected": "L8P4",
+        "retrieved": [
+          "L8P4",
+          "L3P10"
+        ],
+        "rank": 1
+      },
+      {
+        "question": "Как сделать ответы почти одинаковыми и убрать креативность?",
+        "expected": "L1P23",
+        "retrieved": [
+          "L3P11",
+          "L3P4",
+          "L1P19",
+          "L1P23"
+        ],
+        "rank": 4
+      },
+      {
+        "question": "Как заставить модель возвращать объект с обязательными полями?",
+        "expected": "L2P7",
+        "retrieved": [
+          "L2P7",
+          "L2P6",
+          "L1P8",
+          "L8P4"
+        ],
+        "rank": 1
+      },
+      {
+        "question": "Как посчитать стоимость с учётом входящих и исходящих токенов?",
+        "expected": "L3P5",
+        "retrieved": [
+          "L1P5",
+          "L3P5",
+          "L3P4",
+          "L7P20"
+        ],
+        "rank": 2
+      },
+      {
+        "question": "Как пересортировать уже найденные фрагменты с помощью CrossEncoder?",
+        "expected": "L4P15",
+        "retrieved": [
+          "L4P15",
+          "L4P6",
+          "L8P4",
+          "L2P6"
+        ],
+        "rank": 1
+      },
+      {
+        "question": "Как дождаться подтверждения от человека перед выполнением действия?",
+        "expected": "L5P27",
+        "retrieved": [
+          "L5P27",
+          "L2P6",
+          "L6P15",
+          "L1P8"
+        ],
+        "rank": 1
+      },
+      {
+        "question": "Как разрешить модели выполнять реальные действия через внешний сервер?",
+        "expected": "L6P15",
+        "retrieved": [
+          "L1P8",
+          "L6P15",
+          "L6P3",
+          "L6P13"
+        ],
+        "rank": 2
+      },
+      {
+        "question": "Как маскировать email и номера в сообщениях пользователя?",
+        "expected": "L7P31",
+        "retrieved": [
+          "L7P31",
+          "L3P5",
+          "L5P27",
+          "L1P19"
+        ],
+        "rank": 1
+      },
+      {
+        "question": "Зачем нужны структурированные данные для генерации слайдов и отчётов?",
+        "expected": "L8P20",
+        "retrieved": [
+          "L4P6",
+          "L3P4",
+          "L8P4",
+          "L7P31"
+        ],
+        "rank": null
+      }
+    ]
+  }
+}

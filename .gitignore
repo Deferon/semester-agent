@@ -1,0 +1,14 @@
+.env*
+__pycache__/
+*.pyc
+*.sqlite*
+*.db*
+.venv/
+state/
+*.npz
+*.gguf
+*.log
+*.pdf
+*.mp3
+*.pem
+*.key

@@ -1,0 +1,9 @@
+*
+!*.py
+!requirements.txt
+!questions.txt
+!index.html
+!materials.json
+!demo/
+!demo/*.json
+!demo/*.jsonl

@@ -1,0 +1,36 @@
+{
+  "dataset": "semester-retrieval-26",
+  "items": 26,
+  "traces": [
+    {
+      "trace": "77a05decf6c275175483aac8cfb788ec",
+      "tool": "search_materials",
+      "route": "модель",
+      "model": "Qwen4 35B-A3B"
+    },
+    {
+      "trace": "43b0ed88ecf487c7aec834a2e1e1ec81",
+      "tool": "explain_topic",
+      "route": "модель",
+      "model": "Qwen4 35B-A3B"
+    },
+    {
+      "trace": "08c1d7f339cfaa6ee6f181f3987d8763",
+      "tool": "make_quiz",
+      "route": "модель",
+      "model": "Qwen4 35B-A3B"
+    },
+    {
+      "trace": "e777e090f209c74d103ca6ec0fd9f990",
+      "tool": "check_answer",
+      "route": "модель",
+      "model": "Qwen4 35B-A3B"
+    },
+    {
+      "trace": "a6c3924cd1396c9500ac29457097b9d6",
+      "tool": "review_progress",
+      "route": "модель",
+      "model": "Qwen4 35B-A3B"
+    }
+  ]
+}

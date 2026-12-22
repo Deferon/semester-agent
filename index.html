@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Семестр · Подготовка к экзамену</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e32;--muted:#607477;--green:#066450;--line:#dde5e2;--paper:#f8faf8;--mint:#e1f4ec;--amber:#9a5008;font:15px/1.53 "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+body{margin:0;height:100dvh;display:grid;grid-template-columns:244px minmax(0,1fr);overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+button,summary,select{cursor:pointer}
+button{border:none;background:none;padding:0;text-align:left;transition:background .16s,border-color .16s}
+button:hover:not(:disabled){background-color:#edf3f0}
+button:disabled,textarea:disabled{cursor:default}
+button:focus-visible,summary:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #68b7a5;outline-offset:3px}
+svg{height:20px;width:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+small,.small{font-size:13px;color:var(--muted)}
+.row{display:flex;align-items:center;gap:9px}
+.between{justify-content:space-between}
+aside{min-height:0;display:flex;flex-direction:column;background:#fff;border-right:1px solid var(--line);padding:24px 17px 18px;gap:23px;overflow:auto}
+.brand{font-size:23px;font-weight:700;letter-spacing:-.7px;gap:11px;padding-left:7px}
+.logo,.symbol,.avatar{display:grid;place-items:center;flex:none;background:var(--green);border-radius:11px;color:white;width:37px;height:37px}
+.logo svg{width:26px;height:26px}
+.primary{display:flex;align-items:center;justify-content:center;gap:8px;color:white;background:var(--green);border-radius:12px;padding:12px 16px;font-weight:600;font-size:14px}
+.primary:hover:not(:disabled){background-color:#034e40}
+.label{font-size:11px;letter-spacing:1.35px;text-transform:uppercase;font-weight:700;color:var(--muted)}
+nav .label{margin:0 10px 10px}
+.topic{display:flex;gap:11px;width:100%;padding:10px 9px;font-size:14px;align-items:center;font-weight:500;line-height:1.3;border-radius:10px;margin-bottom:3px}
+.topic.selected{color:var(--green);font-weight:600;background:#e7f5ef}
+.topic span{color:#667c7a;font-size:12px;font-variant-numeric:tabular-nums;width:20px;text-align:center}
+.topic svg{width:17px}
+#progress{margin-top:auto;border-radius:16px;padding:15px;background:#f1f6f3}
+#progress strong{font-size:24px;letter-spacing:-.8px}
+.track{height:6px;border-radius:4px;background:#dfe9e4;margin:8px 0 11px;overflow:hidden}
+#bar{height:100%;background:#20a37f;width:0}
+#progress button{color:var(--green);font-weight:600;font-size:13px;margin-top:8px}
+main{min-height:0;min-width:0;display:flex;flex-direction:column}
+header{height:70px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,3vw,54px);border-bottom:1px solid var(--line);gap:10px}
+#tabs{height:100%;gap:24px}
+.tab{height:100%;font-size:14px;color:var(--muted);font-weight:600;border-bottom:2px solid transparent;padding:2px 0 0}
+.tab.active{color:var(--green);border-color:var(--green)}
+.status{font-size:12px;color:#516b64;gap:7px;white-space:nowrap}
+#led{width:8px;height:8px;border-radius:50%;background:#e2a04b}
+#led.on{background:#1b9f70;box-shadow:0 0 0 4px #ddf3e8}
+#mobile{display:none}
+#thread{flex:1;overflow-y:auto;min-height:0;scrollbar-gutter:stable both-edges}
+.wrap{width:min(790px,100% - 48px);margin:0 auto}
+#dialog{padding:24px 0 19px}
+#intro{max-width:680px;margin:clamp(16px,7vh,94px) auto 10px}
+#intro .label{color:var(--green)}
+h1{font-size:clamp(29px,3vw,42px);line-height:1.16;font-weight:680;letter-spacing:-1.45px;margin:11px 0 13px}
+#intro p{font-size:16px;color:var(--muted);max-width:590px}
+.suggestions{display:grid;gap:10px;margin-top:27px}
+.suggestion{border:1px solid var(--line);background:white;display:flex;align-items:center;gap:15px;padding:15px 19px;border-radius:17px;box-shadow:0 2px 2px #14322b03}
+.suggestion:hover:not(:disabled){background:#fff;border-color:#80b8a9}
+.suggestion b{font-size:16px;display:block;margin-bottom:2px;font-weight:600}
+.suggestion>svg{margin-left:auto;color:#6b817f}
+.symbol{width:42px;height:42px;background:#e0f3eb;color:#09644f}
+.suggestion:nth-child(2) .symbol{background:#e9edfc;color:#4959a0}
+.suggestion:nth-child(3) .symbol{background:#fff1d8;color:#915313}
+.turn{margin-bottom:26px;overflow-wrap:anywhere}
+.user{margin-left:auto;padding:11px 17px;background:#deefe9;max-width:84%;width:fit-content;border-radius:17px 17px 5px 17px}
+.bot{display:flex;gap:13px;align-items:flex-start;margin-top:21px}
+.avatar{width:31px;height:31px;border-radius:10px}
+.reply{min-width:0;flex:1;padding-top:3px}
+.reply p,.reply h3{white-space:pre-line}
+.reply p{line-height:1.65}
+.headline{margin-bottom:7px;gap:9px;flex-wrap:wrap}
+.headline b{font-weight:650;font-size:15px}
+.meta{color:var(--muted);font-size:12px}
+.exam{background:white;border:1px solid #d5e0dc;border-radius:19px;padding:20px 21px;box-shadow:0 3px 4px #10382b04;margin:7px 0 0}
+.exam .label{color:var(--green);letter-spacing:1.15px}
+h3{font-size:19px;line-height:1.36;letter-spacing:-.35px;font-weight:650;margin:9px 0 14px}
+.option{width:100%;padding:10px 12px;border:1px solid var(--line);margin:7px 0 0;border-radius:12px;line-height:1.38;gap:12px;font-size:14px}
+.key{flex:none;color:var(--green);font-weight:700;font-size:13px;display:grid;place-items:center;width:27px;height:27px;border-radius:8px;background:#eef5f1}
+.option:hover:not(:disabled),.option.chosen{background:#eaf6f0;border-color:#55a590}
+.option.correct{border-color:#85bdaa;background:#e9f7ef}
+.option.incorrect{border-color:#e4b587;background:#fff2df}
+.cardfoot{margin-top:12px;gap:10px;color:var(--muted);font-size:13px}
+.cardfoot button{font-weight:600}.cardfoot button:first-child{color:var(--green)}.own{margin-top:12px;padding:8px 10px 8px 13px;border-radius:12px}.own textarea{font-size:14px}.own .primary{padding:9px 14px}
+.result{font-weight:600;padding:11px 14px;border-radius:11px;color:var(--green);background:#e3f5eb;margin:0 0 11px}
+.result.miss{background:#fff1df;color:#83460c}
+.result div{font-weight:500;font-size:14px;margin-top:4px}
+.sources{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+details{min-width:0}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+summary>svg:last-child{margin-left:auto;width:15px;height:15px;flex:none}
+details[open]>summary>svg:last-child{transform:rotate(90deg)}
+.source{background:#fff;border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.source summary{color:#28594f;padding:9px 13px;font-size:13px;font-weight:600}
+.source summary:hover{background:#f2f7f5}
+.num{font-size:12px;color:#58706d;font-weight:500}
+.excerpt{padding:2px 16px 13px;font-size:14px;color:#445857;line-height:1.6}
+.excerpt img{width:100%;display:block;border-radius:7px;border:1px solid var(--line);margin-top:11px}
+.trace{margin:11px 0;color:var(--muted);font-size:12px;width:fit-content;max-width:100%}
+.trace summary{gap:7px}
+.trace summary>svg{width:15px;height:15px}
+.tracebox{margin-top:7px;background:#eaf0ee;border-radius:10px;padding:12px 15px;white-space:pre-wrap;overflow-wrap:anywhere;color:#314747;font:12px/1.75 Consolas,monospace}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{padding:8px 13px;background:white;border-radius:11px;border:1px solid #cddcd6;font-size:13px;color:var(--green);font-weight:600}
+.chip.main{background:var(--green);color:white;border-color:var(--green)}
+.chip.main:hover:not(:disabled){background:#014c40}
+footer{padding:3px 0 13px}
+#shortcuts{margin-top:0;margin-bottom:9px}
+#shortcuts .chip{background:none;padding:6px 11px;font-weight:500}
+#shortcuts button:hover{background:#eff4f1}
+form{display:flex;gap:12px;align-items:flex-end;border:1px solid #c7d7d1;background:white;border-radius:18px;padding:10px 11px 10px 18px;box-shadow:0 5px 18px #204a3b09}
+form:focus-within{border-color:#378b78}
+textarea{background:none;width:100%;outline:none!important;resize:none;min-height:41px;max-height:120px;padding:9px 0;line-height:1.5;border:none}
+textarea::placeholder{color:#788a89}
+#send{width:41px;height:41px;flex:none;padding:7px;border-radius:12px}
+#send:disabled{background:#bccfc9}
+.hint{text-align:center;color:#6b7b79;font-size:12px;margin-top:8px}
+#notice{background:#e8f2ed;color:#2d5b50;font-size:13px;text-align:center;padding:9px}
+#busy{margin-bottom:15px;color:var(--green)}
+.pulse{animation:pulse 1.15s ease infinite alternate}
+@keyframes pulse{from{opacity:.3}to{opacity:1}}
+.error{border:1px solid #ebc8a9;border-radius:13px;background:#fff6e9;padding:14px;margin-bottom:15px}
+@media(min-width:1450px){.wrap{width:min(860px,100% - 58px)}}
+@media(max-width:920px){body{grid-template-columns:202px minmax(0,1fr)}aside{padding:18px 10px;gap:18px}.topic{font-size:13px;gap:6px}aside .primary{padding:12px 6px;font-size:13px;gap:6px}.wrap{width:calc(100% - 29px)}.status{font-size:11px}#tabs{gap:16px}.exam{padding:16px}.bot{gap:9px}#intro{margin-top:3vh}}
+@media(max-width:760px){body{display:block}main{height:100dvh}aside{display:none}header{height:54px;padding:0 15px}#mobile{display:flex;padding:7px 14px;gap:7px;border-bottom:1px solid var(--line);font-size:13px;background:#fff}#mobile select{max-width:55%;border:0;background:#fff;padding:3px 0}#newMobile{color:var(--green);font-size:13px;padding:4px 7px}#dialog{padding-top:12px}#thread{scrollbar-gutter:auto}.avatar{display:none}#intro{margin-top:14px}.bot{margin-top:13px}.user{max-width:94%}.suggestion{padding:12px;gap:11px}.suggestion b{font-size:15px}.hint{font-size:11px}.exam{padding:14px}.option{font-size:14px}#tabs{gap:13px}.tab{font-size:13px}#shortcuts{gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#shortcuts .chip{white-space:nowrap;font-size:12px}#intro p{font-size:15px}.suggestions{margin-top:20px}.label{font-size:10px}.status{gap:5px}h3{font-size:17px}footer{padding-bottom:8px}}
+@media(max-width:390px){#led,.symbol{display:none}.status{font-size:10px}.tab{font-size:12px}}
+.excerpt{font-size:16px;line-height:1.65}.preview{margin-bottom:13px}
+.preview{display:block;width:100%;margin-top:11px;cursor:zoom-in}
+.preview img{margin:0}
+.zoomLabel{margin:9px auto 0;color:var(--green);font-weight:600;justify-content:center;gap:7px;font-size:15px}
+.preview:focus-visible{outline-offset:1px}
+#reader{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;overflow:hidden;border:none;background:#172b30;color:white;padding:0;margin:0}
+#reader[open]{display:flex;flex-direction:column}
+#reader::backdrop{background:#172b30}
+#reader:fullscreen{height:100vh;width:100vw}
+#readerBar{background:#0d2126;display:flex;justify-content:space-between;align-items:center;padding:11px 16px;gap:12px;flex-wrap:wrap}
+#readerBar strong{font-weight:600;font-size:16px}
+#reader button{color:white;border-radius:9px;background:#284047;padding:9px 13px;font-size:15px;font-weight:600;text-align:center;min-height:44px}
+#reader button:hover{background:#436067}
+#reader button:disabled{opacity:.55}
+#readerBar .controls{display:flex;align-items:center;gap:7px}
+#readerBar #zoomIn,#readerBar #zoomOut,#readerBar #closeReader{font-size:23px;width:44px;line-height:1}
+#readerBar #closeReader{background:#deefe9;color:#164636}
+#zoomPct{font-variant-numeric:tabular-nums;min-width:57px;text-align:center;font-size:16px;font-weight:600}
+#viewport{flex:1;display:grid;align-items:center;overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y pinch-zoom;min-height:0}
+#slideImg{max-width:none;display:block;width:100%;height:auto;cursor:zoom-in;user-select:none;touch-action:pan-x pan-y pinch-zoom}
+#readerHint{font-size:14px;color:#dcf2ea;padding:8px 12px;text-align:center}
+@media(max-width:780px){#readerBar{padding:9px;gap:7px}#readerBar strong{font-size:14px}#readerBar .controls{gap:5px;width:100%;order:3}#reader button{font-size:14px;padding:7px 10px}#readerHint{font-size:13px}#zoomPct{min-width:47px}#maximize{margin-left:auto}}
+@media(max-width:410px){#readerBar #zoomIn,#readerBar #zoomOut,#readerBar #closeReader{width:37px;min-height:38px}#reader button{font-size:13px;padding:5px 7px}}
+.fromText{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:7px 0 12px}
+.originTag{display:inline-flex;align-items:center;gap:5px;border-radius:6px;padding:3px 8px;font-weight:600;background:#e4f3ec;color:#0c674f}
+.originTag svg{height:15px;width:15px}
+.quote{border-left:3px solid #7bb9aa;background:#ecf5f0;padding:11px 15px;margin:12px 0 0;border-radius:0 10px 10px 0;font-size:15px;line-height:1.55}
+.quote small{display:block;color:#317262;font-weight:600;margin-bottom:4px}
+#shortcuts .chip.generate{background:#e2f4eb;border-color:#acd4c6;font-weight:600}
+#shortcuts .chip.generate:hover{background:#ceebdf}
+.cardfoot{flex-wrap:wrap}
+@media(max-width:940px){#shortcuts{gap:6px}#shortcuts .chip{padding:7px 9px}}
+</style></head>
+<body>
+<aside>
+ <div class="brand row"><div class="logo" id="logo"></div>Семестр</div>
+ <button class="primary" id="new">Новая тренировка</button>
+ <nav><div class="label">Темы курса</div><div id="topics"></div></nav>
+ <div id="progress"><div class="label">За тренировку</div><div class="row between"><strong id="score">0 из 0</strong><small>верно</small></div>
+ <div class="track"><div id="bar"></div></div><div class="small" id="mistakes">Начните с теста</div><button id="review">Мой результат →</button></div>
+</aside>
+<main>
+<header><div class="row" id="tabs"><button class="tab active" id="live">Тренировка</button><button class="tab" id="examples">Пример диалога</button></div><div class="status row"><span id="led"></span><span id="model">Локальная модель</span></div></header>
+<div id="mobile" class="row between"><select id="topicSelect" aria-label="Тема"></select><span id="mobileScore">0 из 0</span><button id="newMobile">+ Новая</button></div>
+<div id="notice" hidden></div>
+<div id="thread"><div id="dialog" class="wrap" aria-live="polite"></div></div>
+<footer><div class="wrap">
+ <div class="actions" id="shortcuts"></div>
+ <form><textarea id="input" rows="1" maxlength="900" aria-label="Вопрос или ответ" placeholder="Задайте вопрос по курсу…"></textarea><button type="submit" class="primary" aria-label="Отправить" id="send" disabled></button></form>
+ <div class="hint" id="hint"></div>
+</div></footer>
+</main>
+<dialog id="reader" aria-labelledby="slideTitle">
+<div id="readerBar">
+<strong id="slideTitle">Слайд</strong>
+<div class="controls">
+<button id="zoomOut" aria-label="Уменьшить">−</button><output id="zoomPct">100%</output><button id="zoomIn" aria-label="Увеличить">+</button>
+<button id="zoomReset" title="По ширине">По ширине</button>
+<button id="maximize" title="Полноэкранный режим">Весь экран</button>
+</div>
+<button id="closeReader" aria-label="Закрыть слайд" title="Закрыть (Esc)">×</button>
+</div>
+<div id="viewport" tabindex="0"><img id="slideImg" alt="Страница лекции" draggable="false"></div>
+<div id="readerHint">Нажмите на нужное место, чтобы приблизить. Двигайте слайд мышью или пальцем.</div>
+</dialog>
+<script id="slideData" type="application/json">{}</script>
+<script id="offline" type="application/json">null</script>
+<script>
+
+'use strict';
+const $=id=>document.getElementById(id);
+const paths={cap:'M2 9 12 4 22 9 12 14Z M6 11.5V17Q12 21 18 17V11.5 M22 9V16',plus:'M12 5V19M5 12H19',send:'M12 20V4M5 11 12 4 19 11',arrow:'M9 6l6 6-6 6',grid:'M4 4H10V10H4ZM14 4H20V10H14ZM4 14H10V20H4ZM14 14H20V20H14Z',book:'M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20',search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6',test:'M9 5H5V21H19V5H15M9 3H15V7H9ZM8 14l3 3 5-6',tool:'M8 6 2 12 8 18M16 6l6 6-6 6M14 4l-4 16'};
+function el(tag,cls='',str=''){const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=str;return e}
+function icon(name){const e=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS(e.namespaceURI,'path');e.setAttribute('viewBox','0 0 24 24');e.setAttribute('aria-hidden','true');p.setAttribute('d',paths[name]);e.append(p);return e}
+function button(txt,fn,cls='chip'){const b=el('button',cls,txt);b.type='button';b.onclick=fn;return b}
+function chip(txt,q=txt,primary=false,token=null){return button(txt,()=>ask(q,token),primary?'chip main':'chip')}
+function details(label,cls){const node=el('details',cls),summary=el('summary','row');summary.append(el('span','',label),icon('arrow'));node.append(summary);return node}
+function sec(n){return (n/1000).toLocaleString('ru-RU',{maximumFractionDigits:1})+' с'}
+$('logo').append(icon('cap'));$('new').prepend(icon('plus'));$('send').append(icon('send'));
+const offline=JSON.parse($('offline').textContent),names=['Все темы','Основы LLM','API и модели','Мониторинг','Поиск и RAG','Агенты и LangGraph','MCP','Защита и оценка','Low-code'];
+const lookup=['гибридный поиск','температуру генерации','JSON Schema','версии промптов','гибридный поиск','память агента','инструменты MCP','защиту PII','Langflow'];
+const explain=['Чем гибридный поиск отличается от реранжирования в RAG?','Чем агент отличается от LLM?','Зачем нужна квантизация модели?','Как посчитать стоимость генерации?','Чем гибридный поиск отличается от реранжирования в RAG?','Зачем в LangGraph нужен interrupt?','Чем отличаются инструменты и ресурсы MCP?','Как защитить персональные данные с помощью PII Middleware?','Для чего нужен Langflow?'];
+const labels={make_quiz:'Тест',review_progress:'Итоги',check_answer:'Разбор',search_materials:'Поиск',explain_topic:'Объяснение'};
+let topic=0,mode=!!offline,hist=[],demo=offline,info={},busy=false,errorText='';
+const last=()=>hist.at(-1), stats=()=>last()?.stats||{correct:0,total:0,missed:[]};
+const quiz=n=>topic?'Сгенерируй тест по теме '+topic+' «'+names[topic]+'», '+n+' вопроса':'Сгенерируй смешанный тест из '+n+' вопросов по всем темам';
+const newQuestion=()=>topic?'Сгенерируй новый вопрос по теме '+topic+' «'+names[topic]+'»':'Сгенерируй один новый вопрос по всему курсу';
+function select(i){
+ if(busy||mode)return;
+ topic=i;mark();
+ if(!hist.length)draw();else{shortcuts();$('input').placeholder='Вопрос по теме «'+names[topic]+'»…'}
+}
+function mark(){
+ [...$('topics').children].forEach((b,i)=>{b.classList.toggle('selected',topic===i);b.disabled=busy||mode});
+ $('topicSelect').value=topic;
+}
+names.forEach((name,i)=>{
+ const b=button(name,()=>select(i),'topic');
+ const num=el('span','',i?String(i).padStart(2,'0'):'');if(!i)num.append(icon('grid'));
+ b.prepend(num);$('topics').append(b);
+ const opt=el('option','',name);opt.value=i;$('topicSelect').append(opt);
+});
+$('topicSelect').onchange=e=>select(+e.target.value);
+function intro(){
+ const v=el('div');v.id='intro';
+ v.append(el('div','label','Подготовка к экзамену  /  LLM'),el('h1','',topic?names[topic]:'Что повторим сегодня?'),
+  el('p','',topic?'Разберём материал лекции и проверим, что запомнилось.':'Агент составит вопрос по материалам курса. После ответа покажет разбор и точную цитату из источника.'));
+ const list=el('div','suggestions');
+ const search='Где в наших слайдах разбирают '+lookup[topic]+'?';
+ for(const [glyph,title,sub,q] of [
+  ['test','Новый вопрос от ИИ',topic?'Составить задачу по выбранной лекции':'Выбрать материал курса и составить задачу',newQuestion()],
+  ['grid',topic?'Тест по теме':'Смешанный тест',topic?'3 новых вопроса с разбором':'5 новых вопросов из разных лекций',quiz(topic?3:5)],
+  ['book','Разобрать понятие',explain[topic],explain[topic]],
+  ['search','Найти источник',search,search]]){
+   const b=button('',()=>ask(q),'suggestion'),s=el('div','symbol'),txt=el('div');
+   s.append(icon(glyph));txt.append(el('b','',title),el('small','',sub));b.append(s,txt,icon('arrow'));list.append(b)
+ }
+ v.append(list);return v;
+}
+
+const slides=JSON.parse($('slideData').textContent),reader=$('reader'),viewport=$('viewport'),slideImg=$('slideImg');
+let scale=1,drag=null,dragged=false;
+function zoom(value,x=null,y=null){
+ const next=Math.max(1,Math.min(4,value)),bounds=viewport.getBoundingClientRect(),atX=x===null?viewport.clientWidth/2:x-bounds.left,atY=y===null?viewport.clientHeight/2:y-bounds.top;
+ const xPct=(viewport.scrollLeft+atX)/Math.max(slideImg.offsetWidth,1);
+ const yPct=(viewport.scrollTop+atY-Math.max(0,(viewport.clientHeight-slideImg.offsetHeight)/2))/Math.max(slideImg.offsetHeight,1);
+ scale=next;
+ slideImg.style.width=Math.round(viewport.clientWidth*scale)+'px';
+ if(scale===1&&slideImg.offsetWidth!==viewport.clientWidth)slideImg.style.width=viewport.clientWidth+'px';
+ slideImg.style.cursor=scale===1?'zoom-in':'grab';
+ $('zoomPct').textContent=Math.round(scale*100)+'%';
+ $('zoomOut').disabled=scale===1;$('zoomIn').disabled=scale===4;
+ viewport.scrollLeft=xPct*slideImg.offsetWidth-atX;
+ viewport.scrollTop=yPct*slideImg.offsetHeight-atY;
+}
+function showSlide(s,url){
+ $('slideTitle').textContent=s.title+' · '+s.loc;
+ $('maximize').hidden=!document.fullscreenEnabled||!document.documentElement.requestFullscreen;
+ slideImg.alt=$('slideTitle').textContent;
+ $('readerHint').textContent='Нажмите на нужное место, чтобы приблизить. Двигайте слайд мышью или пальцем.';
+ reader.showModal();scale=1;
+ slideImg.onload=()=>{zoom(scale);viewport.scrollTo(0,0)};
+ slideImg.onerror=()=>{$('readerHint').textContent='Не удалось открыть слайд. Закройте окно, чтобы прочитать выдержку.'};
+ slideImg.src=url;zoom(1);viewport.scrollTo(0,0)
+}
+$('zoomIn').onclick=()=>zoom(scale+.5);
+$('zoomOut').onclick=()=>zoom(scale-.5);
+$('zoomReset').onclick=()=>{zoom(1);viewport.scrollTo(0,0)};
+$('closeReader').onclick=()=>reader.close();
+reader.onclose=()=>{if(document.fullscreenElement)document.exitFullscreen();drag=null};
+$('maximize').onclick=async()=>{
+ try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
+ catch(e){$('readerHint').textContent='Для увеличения нажмите + или щёлкните по изображению.'}
+};
+document.addEventListener('fullscreenchange',()=>{$('maximize').textContent=document.fullscreenElement?'В окно':'Весь экран';if(reader.open)zoom(scale)});
+window.addEventListener('resize',()=>{if(reader.open)zoom(scale)});
+reader.addEventListener('keydown',e=>{
+ if(['=','+','-','0'].includes(e.key)){e.preventDefault();zoom(e.key==='0'?1:scale+(e.key==='-'?-.5:.5))}
+});
+slideImg.onpointerdown=e=>{
+ dragged=false;
+ if(scale===1||e.pointerType!=='mouse'||e.button!==0)return;
+ drag=[e.clientX,e.clientY,viewport.scrollLeft,viewport.scrollTop];
+ slideImg.setPointerCapture(e.pointerId);slideImg.style.cursor='grabbing'
+};
+slideImg.onpointermove=e=>{
+ if(!drag)return;
+ const dx=e.clientX-drag[0],dy=e.clientY-drag[1];
+ if(Math.abs(dx)+Math.abs(dy)>4)dragged=true;
+ viewport.scrollLeft=drag[2]-dx;viewport.scrollTop=drag[3]-dy
+};
+slideImg.onpointerup=slideImg.onpointercancel=()=>{drag=null;slideImg.style.cursor=scale>1?'grab':'zoom-in'};
+slideImg.onclick=e=>{if(!dragged)zoom(scale>=4?1:Math.min(4,scale+1),e.clientX,e.clientY)};
+viewport.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();zoom(scale+(e.deltaY>0?-.25:.25),e.clientX,e.clientY)}},{passive:false});
+
+function sources(data){
+ const box=el('div','sources');
+ data.forEach((s,i)=>{
+  const d=details(s.title+' · '+s.loc,'source'),content=el('div','excerpt',s.text);
+  d.firstChild.prepend(el('span','num','['+(i+1)+']'));
+  if(s.page&&(!offline||slides[s.id])){
+   d.ontoggle=()=>{
+    if(!d.open||content.querySelector('img'))return;
+    const url='/api/slide/'+encodeURIComponent(s.id);
+    const img=el('img');img.alt='Слайд '+s.page;
+    const preview=button('',()=>showSlide(s,slides[s.id]||url+'?view=large'),'preview');
+    const label=el('span','row zoomLabel','Увеличить слайд');label.prepend(icon('search'));
+    preview.append(img,label);
+    img.onerror=()=>preview.replaceWith(el('div','small','Страница PDF недоступна. Выше сохранён текст.'));
+    img.src=slides[s.id]||url;content.prepend(preview)
+   }
+  }
+  d.append(content);box.append(d)
+ });return box;
+}
+function showCard(card,active,decision){
+ const box=el('div','exam');
+ box.append(el('div','label',card.topic+'   /   Вопрос '+card.number+' из '+card.size));
+ if(card.origin){
+  const origin=el('div','fromText'),tag=el('span','originTag',card.repeated?'Повторение':card.generated?'Создано ИИ':'Из банка');
+  tag.prepend(icon('book'));origin.append(tag,el('span','',card.origin));box.append(origin)
+ }
+ box.append(el('h3','',card.title));
+ card.options.forEach((s,i)=>{
+  const letter='АБВ'[i],b=button(s,()=>ask(letter,card.token),'row option');
+  b.prepend(el('span','key',letter));b.disabled=!active;
+  if(decision?.right?.startsWith(letter+' ·'))b.classList.add('correct');
+  else if(decision?.choice===i)b.classList.add('incorrect');
+  box.append(b)
+ });
+ if(active){
+  const c=el('div','row between cardfoot');
+  const own=el('form','own'),field=el('textarea'),check=el('button','primary','Проверить');
+  own.hidden=true;field.rows=2;field.maxLength=880;field.placeholder='Ваш ответ на вопрос теста';field.setAttribute('aria-label',field.placeholder);
+  check.disabled=true;field.oninput=()=>check.disabled=!field.value.trim();
+  own.onsubmit=e=>{e.preventDefault();if(field.value.trim())ask('Мой ответ — '+field.value.trim(),card.token)};
+  own.append(field,check);
+  const write=button('Ответить своими словами',()=>{own.hidden=!own.hidden;write.textContent=own.hidden?'Ответить своими словами':'Скрыть поле ответа';if(!own.hidden)field.focus()},'');
+  c.append(write,button('Пропустить',()=>ask('Пропустить',card.token),''));
+  box.append(c,own)
+ }
+ return box
+}
+function trace(row){
+ const step=row.steps[0];
+ const d=details('Инструмент · '+step.name,'trace');d.firstChild.prepend(icon('tool'));
+ const lines=[row.model+' · '+step.route,'Учтено реплик — '+row.memory,
+ 'Вызов '+step.name+'('+JSON.stringify(step.args)+')'];
+ if(step.result.card?.generated)lines.push('Источник задания — '+step.result.card.origin);
+ if(step.result.query)lines.push('Поиск по тексту — '+step.result.query);
+ if(step.result.sources?.length)lines.push('Фрагменты — '+step.result.sources.map(s=>s.id).join(', '));
+ if(step.result.grade)lines.push('Проверка — '+step.result.grade.method);
+ if(row.events)lines.push(...row.events.map(e=>e.kind+' · '+e.name+' · '+sec(e.ms)));
+ else lines.push(...(row.timings||[]).map(t=>t.name+' · '+sec(t.ms)));
+ lines.push('Langfuse · '+row.trace);
+ d.append(el('div','tracebox',lines.join('\n')));return d
+}
+function turn(row,i,rows){
+ const step=row.steps[0],r=step.result,v=el('section','turn'),b=el('div','bot'),avatar=el('div','avatar'),reply=el('div','reply');
+ const end=i===rows.length-1,active=end&&!mode&&!busy;
+ avatar.append(icon('cap'));v.append(el('div','user',row.question));
+ const head=el('div','headline row');head.append(el('b','','Семестр'),el('span','meta',labels[step.name]+' · '+sec(row.ms)));reply.append(head);
+ if(r.grade){
+  const g=r.grade,tip=el('div','result'+(g.ok?'':' miss'),g.ok?'Верно':g.skipped?'Вопрос пропущен':'Стоит повторить');
+  tip.append(el('div','',(g.ok?'':'Правильный ответ — ')+g.right));
+  reply.append(tip)
+ }
+ if(!r.card||!row.answer.startsWith('Выберите один'))reply.append(el('p','',row.answer));
+ if(r.grade?.evidence){
+  const quote=el('blockquote','quote','«'+r.grade.evidence+'»');
+  quote.prepend(el('small','','Из материала курса'));reply.append(quote)
+ }
+ if(r.retry&&active)reply.append(chip('Попробовать ещё раз',row.question,true));
+ if(r.sources?.length)reply.append(sources(r.sources));
+ if(r.card||end&&row.active){
+   const card=r.card||row.active;
+   const decision=rows.slice(i+1).map(z=>z.steps[0].result).find(z=>z.grade||z.card)?.grade;
+   reply.append(showCard(card,!!active,decision?.question===card.title?decision:null))
+ }
+ if(r.grade&&!row.stats.remaining){
+  const s=row.stats;reply.append(el('p','small','Серия завершена · '+s.round_correct+' из '+s.size+' верно'))
+ }
+ if(active&&!row.active){
+  const a=el('div','actions');
+  if(row.stats.remaining&&!r.retry)a.append(chip('Следующий вопрос →','Следующий вопрос',true));
+  else if(row.stats.missed.length&&(r.review||r.grade))a.append(chip('Повторить ошибки','Повторить ошибки',true));
+  else if(row.stats.topic&&r.sources?.length)a.append(chip('Тест по теме','Дай тест из 3 вопросов по этой теме',true));
+  if(r.grade)a.append(chip('Мой результат'));
+  if(!r.grade&&!r.review&&r.sources?.length)a.append(chip('Объяснить проще','Объясни эту тему проще на примере'));
+  if(r.review)a.append(chip('Смешанный тест','Смешанный тест из 5 вопросов'));
+  reply.append(a)
+ }
+ reply.append(trace(row));b.append(avatar,reply);v.append(b);return v
+}
+function shortcuts(){
+ const sc=$('shortcuts');sc.replaceChildren();
+ if(!hist.length||mode||busy)return;
+ const replace=last()?.active&&last().active.topic===names[topic];
+ const gen=replace?chip('Заменить вопрос','Замени текущий вопрос',false,last().active.token):chip('Новый вопрос от ИИ',newQuestion());
+ gen.classList.add('generate');sc.append(gen);
+ if(topic)sc.append(chip('Тест · '+names[topic],quiz(3)));
+ else sc.append(chip('Смешанный тест',quiz(5)));
+ sc.append(chip('Объяснить',explain[topic]),chip('Найти слайды','Найди в лекциях '+lookup[topic]));
+ if(stats().missed.length)sc.append(chip('Повторить ошибки'))
+}
+function draw(){
+ const rows=mode?demo:hist,d=$('dialog'),s=rows.at(-1)?.stats||{total:0,correct:0,missed:[]};
+ d.replaceChildren();if(!rows.length&&!busy)d.append(intro());
+ rows.forEach((r,i)=>d.append(turn(r,i,rows)));
+ if(busy){
+  const b=el('div','row pulse',busy);b.id='busy';b.prepend(icon('cap'));d.append(b)
+ }
+ if(errorText)d.append(el('div','error',errorText));
+ $('notice').hidden=!mode;
+ $('notice').textContent=offline?'Запись работы агента · 7 сообщений. Для тренировки запустите приложение с моделью.':'Сохранённый диалог с одной намеренной ошибкой. Результат вашей тренировки не изменится.';
+ $('live').hidden=!!offline;
+ $('examples').classList.toggle('active',mode);$('live').classList.toggle('active',!mode);
+ $('model').textContent=mode?(rows[0]?.model||'')+' · запись':(info.model||'Локально');
+ $('led').classList.toggle('on',info.ready&&!mode);$('model').title=mode?'Сохранённый запуск':(info.ready?'Локальная модель подключена':'Модель не подключена');
+ $('score').textContent=$('mobileScore').textContent=s.correct+' из '+s.total;
+ $('bar').style.width=(s.total?100*s.correct/s.total:0)+'%';
+ $('mistakes').textContent=!s.total?'Начните с теста':s.missed.length?'Повторить · '+s.missed.join(', '):'Все ошибки разобраны';
+ $('review').hidden=mode||!s.total;$('new').hidden=$('newMobile').hidden=mode;
+ document.querySelector('footer').hidden=mode;
+ for(const id of ['new','newMobile','examples','live','review','topicSelect'])$(id).disabled=!!busy;
+ $('topicSelect').disabled=mode||!!busy;mark();
+ $('hint').textContent=(info.fragments||35)+' карточек  ·  '+(info.ready?'Генерация по материалам':'Доступна запись диалога')+'  ·  '+(info.live?'Внешняя трассировка':'Локальный журнал');
+ $('input').placeholder=last()?.active?'Вопрос по лекциям или буква варианта…':'Задайте вопрос по курсу…';
+ $('input').disabled=!!busy;
+ shortcuts();resize();
+ const area=$('thread'),node=d.lastElementChild;
+ if(mode||!rows.length&&!busy)area.scrollTop=0;
+ else if(node)area.scrollTop=Math.min(area.scrollHeight,Math.max(0,node.getBoundingClientRect().top-area.getBoundingClientRect().top+area.scrollTop-17))
+}
+async function request(path,data){
+ const r=await fetch('/api/'+path,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{});
+ const j=await r.json();if(!r.ok)throw Error(j.error||'Ошибка сервера');return j
+}
+function warn(e){errorText=e instanceof TypeError?'Нет связи с тренажёром. Проверьте сервер приложения.':e.message}
+async function ask(text,token=null){
+ if(!text.trim()||mode||busy)return;
+ errorText='';busy='Выбираю инструмент…';$('input').value='';draw();
+ const row=el('div','user',text);$('busy').before(row);$('thread').scrollTop=$('thread').scrollHeight;
+ const generating=/сгенерир|замени текущий|следующий вопрос|задай|тест|придумай/i.test(text)&&!/^мой ответ/i.test(text);
+ const timer=setTimeout(()=>{if($('busy'))$('busy').lastChild.textContent=generating?'Составляю вопрос и сверяю ответ с источником…':'Готовлю ответ по материалам…'},1400);
+ try{
+  const result=await request('chat',{question:text,token});
+  hist.push(result);topic=result.stats.topic||topic;info.ready=true;
+ }catch(e){warn(e);$('input').value=text}
+ finally{clearTimeout(timer);busy=false;draw()}
+}
+function resize(){
+ $('send').disabled=!!busy||!$('input').value.trim();
+ $('input').style.height='auto';$('input').style.height=($('input').scrollHeight+2)+'px'
+}
+$('input').oninput=resize;
+$('input').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('send').click()}};
+document.querySelector('footer form').onsubmit=e=>{e.preventDefault();ask($('input').value.trim(),last()?.active?.token||null)};
+$('new').onclick=$('newMobile').onclick=async()=>{
+ if(busy||mode)return;
+ try{await request('new',{});hist=[];topic=0;errorText='';$('input').value=''}catch(e){warn(e)}
+ draw()
+};
+$('review').onclick=()=>ask('Мой результат');
+$('examples').onclick=async()=>{if(busy||mode)return;try{demo=demo||await request('demo');mode=true;errorText=''}catch(e){warn(e)}draw()};
+$('live').onclick=()=>{mode=false;draw()};
+async function init(){
+ if(!offline){
+  try{info=await request('history');hist=info.turns;topic=stats().topic||0;
+   if(!info.ready&&!hist.length){demo=await request('demo');mode=true}}
+  catch(e){warn(e)}
+ }
+ draw()
+}
+init()
+</script></body></html>

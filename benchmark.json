@@ -1,0 +1,82 @@
+{
+  "model": "Qwen4 35B-A3B",
+  "routing": [
+    {
+      "question": "Где в наших слайдах разбирают гибридный поиск?",
+      "expected": "search_materials",
+      "chosen": "search_materials",
+      "ok": true,
+      "seconds": 0.89,
+      "tokens": {
+        "completion_tokens": 30,
+        "prompt_tokens": 756,
+        "total_tokens": 786,
+        "prompt_tokens_details": {
+          "cached_tokens": 726
+        }
+      }
+    },
+    {
+      "question": "Объясни разницу между инструментом и ресурсом в MCP.",
+      "expected": "explain_topic",
+      "chosen": "explain_topic",
+      "ok": true,
+      "seconds": 0.81,
+      "tokens": {
+        "completion_tokens": 28,
+        "prompt_tokens": 758,
+        "total_tokens": 786,
+        "prompt_tokens_details": {
+          "cached_tokens": 726
+        }
+      }
+    },
+    {
+      "question": "Проверь меня по RAG, задай три вопроса.",
+      "expected": "make_quiz",
+      "chosen": "make_quiz",
+      "ok": true,
+      "seconds": 0.79,
+      "tokens": {
+        "completion_tokens": 28,
+        "prompt_tokens": 756,
+        "total_tokens": 784,
+        "prompt_tokens_details": {
+          "cached_tokens": 726
+        }
+      }
+    },
+    {
+      "question": "Мой ответ — Б",
+      "expected": "check_answer",
+      "chosen": "check_answer",
+      "ok": true,
+      "seconds": 0.6,
+      "tokens": {
+        "completion_tokens": 15,
+        "prompt_tokens": 756,
+        "total_tokens": 771,
+        "prompt_tokens_details": {
+          "cached_tokens": 726
+        }
+      }
+    },
+    {
+      "question": "Какой у меня результат и что повторить?",
+      "expected": "review_progress",
+      "chosen": "review_progress",
+      "ok": true,
+      "seconds": 0.6,
+      "tokens": {
+        "completion_tokens": 15,
+        "prompt_tokens": 753,
+        "total_tokens": 768,
+        "prompt_tokens_details": {
+          "cached_tokens": 726
+        }
+      }
+    }
+  ],
+  "explanation": "Гибридный поиск — это этап извлечения (retrieval), который находит кандидатов двумя способами одновременно: по семантической близости (векторный поиск) и по точному совпадению слов (BM25). Реранкер — это этап после извлечения, который берёт уже найденные документы и пересортировывает их по более точной, но вычислительно дорогой модели релевантности, чтобы поднять наверх действительно лучшие результаты.",
+  "seconds": 2.15
+}

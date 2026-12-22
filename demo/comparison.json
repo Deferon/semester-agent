@@ -1,0 +1,98 @@
+[
+  {
+    "model": "Qwen3 14B",
+    "total_ms": 19248,
+    "steps": [
+      {
+        "tool": "search_materials",
+        "route": "модель",
+        "ms": 7090,
+        "question": null
+      },
+      {
+        "tool": "explain_topic",
+        "route": "модель",
+        "ms": 2496,
+        "question": null
+      },
+      {
+        "tool": "make_quiz",
+        "route": "модель",
+        "ms": 3941,
+        "question": "Какой этап в RAG позволяет уточнить ранжирование найденных фрагментов на основе их соответствия запросу?"
+      },
+      {
+        "tool": "check_answer",
+        "route": "модель",
+        "ms": 600,
+        "question": null
+      },
+      {
+        "tool": "make_quiz",
+        "route": "модель",
+        "ms": 4012,
+        "question": "Какой этап в RAG объединяет результаты поиска по смыслу и точным словам перед окончательной оценкой?"
+      },
+      {
+        "tool": "check_answer",
+        "route": "модель",
+        "ms": 599,
+        "question": null
+      },
+      {
+        "tool": "review_progress",
+        "route": "модель",
+        "ms": 510,
+        "question": null
+      }
+    ]
+  },
+  {
+    "model": "Qwen4 35B-A3B",
+    "total_ms": 30375,
+    "steps": [
+      {
+        "tool": "search_materials",
+        "route": "модель",
+        "ms": 8913,
+        "question": null
+      },
+      {
+        "tool": "explain_topic",
+        "route": "модель",
+        "ms": 5002,
+        "question": null
+      },
+      {
+        "tool": "make_quiz",
+        "route": "модель",
+        "ms": 6692,
+        "question": "Первичный поиск вернул 10 фрагментов, но релевантный документ не вошёл в эту десятку. Может ли реранкер на этапе повторной оценки вернуть этот документ в результаты?"
+      },
+      {
+        "tool": "check_answer",
+        "route": "правило приложения",
+        "ms": 1602,
+        "question": null
+      },
+      {
+        "tool": "make_quiz",
+        "route": "модель",
+        "ms": 6132,
+        "question": "Пользователь вводит в систему точный код ошибки «ERR_CONN_0x3F» и хочет найти документацию по этой проблеме. Какой метод поиска сработает лучше всего для нахождения документа с этим кодом?"
+      },
+      {
+        "tool": "check_answer",
+        "route": "модель",
+        "ms": 1282,
+        "question": null
+      },
+      {
+        "tool": "review_progress",
+        "route": "модель",
+        "ms": 752,
+        "question": null
+      }
+    ]
+  }
+]

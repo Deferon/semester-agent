@@ -1,0 +1,164 @@
+[
+  {
+    "traceId": "77a05decf6c275175483aac8cfb788ec",
+    "id": "63b208644c5fa3ac",
+    "parentObservationId": "97600373be45906f",
+    "type": "TOOL",
+    "name": "search_materials",
+    "startTime": "2026-12-22T19:34:25.227Z",
+    "endTime": "2026-12-22T19:34:25.227Z"
+  },
+  {
+    "traceId": "77a05decf6c275175483aac8cfb788ec",
+    "id": "0de776159aa9373a",
+    "parentObservationId": "97600373be45906f",
+    "type": "GENERATION",
+    "name": "Выбор инструмента",
+    "startTime": "2026-12-22T19:34:24.145Z",
+    "endTime": "2026-12-22T19:34:25.226Z"
+  },
+  {
+    "traceId": "77a05decf6c275175483aac8cfb788ec",
+    "id": "97600373be45906f",
+    "parentObservationId": null,
+    "type": "AGENT",
+    "name": "Подготовка к экзамену",
+    "startTime": "2026-12-22T19:34:24.144Z",
+    "endTime": "2026-12-22T19:34:25.229Z"
+  },
+  {
+    "traceId": "43b0ed88ecf487c7aec834a2e1e1ec81",
+    "id": "ebf10814dcdcbcd6",
+    "parentObservationId": "7725b52e6827a6ff",
+    "type": "GENERATION",
+    "name": "Ответ по материалам",
+    "startTime": "2026-12-22T19:34:26.340Z",
+    "endTime": "2026-12-22T19:34:29.487Z"
+  },
+  {
+    "traceId": "43b0ed88ecf487c7aec834a2e1e1ec81",
+    "id": "7725b52e6827a6ff",
+    "parentObservationId": "b6a2e5bd8f61cd4f",
+    "type": "TOOL",
+    "name": "explain_topic",
+    "startTime": "2026-12-22T19:34:26.340Z",
+    "endTime": "2026-12-22T19:34:29.487Z"
+  },
+  {
+    "traceId": "43b0ed88ecf487c7aec834a2e1e1ec81",
+    "id": "9a4026d8ae3cdc64",
+    "parentObservationId": "b6a2e5bd8f61cd4f",
+    "type": "GENERATION",
+    "name": "Выбор инструмента",
+    "startTime": "2026-12-22T19:34:25.302Z",
+    "endTime": "2026-12-22T19:34:26.340Z"
+  },
+  {
+    "traceId": "43b0ed88ecf487c7aec834a2e1e1ec81",
+    "id": "b6a2e5bd8f61cd4f",
+    "parentObservationId": null,
+    "type": "AGENT",
+    "name": "Подготовка к экзамену",
+    "startTime": "2026-12-22T19:34:25.301Z",
+    "endTime": "2026-12-22T19:34:29.489Z"
+  },
+  {
+    "traceId": "08c1d7f339cfaa6ee6f181f3987d8763",
+    "id": "c898830bd219065a",
+    "parentObservationId": "56bc2b1e383ba30b",
+    "type": "GENERATION",
+    "name": "Проверка по источнику",
+    "startTime": "2026-12-22T19:34:35.317Z",
+    "endTime": "2026-12-22T19:34:36.311Z"
+  },
+  {
+    "traceId": "08c1d7f339cfaa6ee6f181f3987d8763",
+    "id": "16cb5afa1c758aa2",
+    "parentObservationId": "56bc2b1e383ba30b",
+    "type": "GENERATION",
+    "name": "Создание вопроса",
+    "startTime": "2026-12-22T19:34:31.135Z",
+    "endTime": "2026-12-22T19:34:35.294Z"
+  },
+  {
+    "traceId": "08c1d7f339cfaa6ee6f181f3987d8763",
+    "id": "56bc2b1e383ba30b",
+    "parentObservationId": "f705e72cba5abb43",
+    "type": "TOOL",
+    "name": "make_quiz",
+    "startTime": "2026-12-22T19:34:31.124Z",
+    "endTime": "2026-12-22T19:34:36.311Z"
+  },
+  {
+    "traceId": "08c1d7f339cfaa6ee6f181f3987d8763",
+    "id": "f705e72cba5abb43",
+    "parentObservationId": null,
+    "type": "AGENT",
+    "name": "Подготовка к экзамену",
+    "startTime": "2026-12-22T19:34:29.515Z",
+    "endTime": "2026-12-22T19:34:36.311Z"
+  },
+  {
+    "traceId": "08c1d7f339cfaa6ee6f181f3987d8763",
+    "id": "27e44c5ffb1a2318",
+    "parentObservationId": "f705e72cba5abb43",
+    "type": "GENERATION",
+    "name": "Выбор инструмента",
+    "startTime": "2026-12-22T19:34:29.515Z",
+    "endTime": "2026-12-22T19:34:31.124Z"
+  },
+  {
+    "traceId": "e777e090f209c74d103ca6ec0fd9f990",
+    "id": "5fc97e70aca90789",
+    "parentObservationId": "4cb51dd593b40d2b",
+    "type": "TOOL",
+    "name": "check_answer",
+    "startTime": "2026-12-22T19:34:37.701Z",
+    "endTime": "2026-12-22T19:34:37.701Z"
+  },
+  {
+    "traceId": "e777e090f209c74d103ca6ec0fd9f990",
+    "id": "dd8066daa59c24ba",
+    "parentObservationId": "4cb51dd593b40d2b",
+    "type": "GENERATION",
+    "name": "Выбор инструмента",
+    "startTime": "2026-12-22T19:34:36.341Z",
+    "endTime": "2026-12-22T19:34:37.701Z"
+  },
+  {
+    "traceId": "e777e090f209c74d103ca6ec0fd9f990",
+    "id": "4cb51dd593b40d2b",
+    "parentObservationId": null,
+    "type": "AGENT",
+    "name": "Подготовка к экзамену",
+    "startTime": "2026-12-22T19:34:36.341Z",
+    "endTime": "2026-12-22T19:34:37.703Z"
+  },
+  {
+    "traceId": "a6c3924cd1396c9500ac29457097b9d6",
+    "id": "362b1a17c34d5c8f",
+    "parentObservationId": "cf3436ee09f77c24",
+    "type": "TOOL",
+    "name": "review_progress",
+    "startTime": "2026-12-22T19:34:38.574Z",
+    "endTime": "2026-12-22T19:34:38.577Z"
+  },
+  {
+    "traceId": "a6c3924cd1396c9500ac29457097b9d6",
+    "id": "cf3436ee09f77c24",
+    "parentObservationId": null,
+    "type": "AGENT",
+    "name": "Подготовка к экзамену",
+    "startTime": "2026-12-22T19:34:37.732Z",
+    "endTime": "2026-12-22T19:34:38.578Z"
+  },
+  {
+    "traceId": "a6c3924cd1396c9500ac29457097b9d6",
+    "id": "a9d54bb31b7ced39",
+    "parentObservationId": "cf3436ee09f77c24",
+    "type": "GENERATION",
+    "name": "Выбор инструмента",
+    "startTime": "2026-12-22T19:34:37.732Z",
+    "endTime": "2026-12-22T19:34:38.573Z"
+  }
+]
